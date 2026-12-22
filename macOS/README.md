@@ -2,12 +2,26 @@
 
 ### 1. Remaps via [Karabiner-Elements](https://karabiner-elements.pqrs.org/):
 
-| Keys | Action | Default shortcut
-|------|---------|-------- |
-| **LShift + Z** | Move to left desktop | Ctrl + Left arrow
-| **LShift + X** | Move to right desktop | Ctrl + Right arrow
-| **Right Alt** | Toggle Notification Centre | R Alt + ,
-
+| Keys | Action | Default shortcut |
+|------|---------|------------------|
+| **LShift + Z** | Move to left desktop | Ctrl + Left Arrow |
+| **LShift + X** | Move to right desktop | Ctrl + Right Arrow |
+| **F6** | Play / Pause Media | Media Play/Pause |
+| **LAlt + Tab** | Switch between applications | Cmd + Tab |
+| **LCtrl + `** | Switch to previous tab | Cmd + Shift + [ |
+| **Right Alt** | Toggle Notification Centre | R Alt + . |
+| **F5** | Refresh Page | Cmd + R |
+| **LCtrl + X** | Cut | Cmd + X |
+| **LCtrl + C** | Copy | Cmd + C |
+| **LCtrl + V** | Paste | Cmd + V |
+| **LCtrl + A** | Select All | Cmd + A |
+| **LCtrl + Z** | Undo | Cmd + Z |
+| **LCtrl + Shift + Z** | Redo | Cmd + Shift + Z |
+| **LCtrl + S** | Save | Cmd + S |
+| **LCtrl + T** | Open New Tab | Cmd + T |
+| **LCtrl + W** | Close Tab / Window | Cmd + W |
+| **LCtrl + F** | Search | Cmd + F |
+| **LCtrl + B** | Toggle Bold | Cmd + B |
 
 ## Setup
 1. Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/).

@@ -1,8 +1,6 @@
 # 1. macOS 
 
-#### Left Shift Arrow Navigations
-
-Remaps via [Karabiner-Elements](https://karabiner-elements.pqrs.org/):
+### 1. Remaps via [Karabiner-Elements](https://karabiner-elements.pqrs.org/):
 
 | Keys | Action | Default shortcut
 |------|---------|-------- |
@@ -61,6 +59,50 @@ sudo rm -rf /Applications/Karabiner-*.app ~/.config/karabiner /Library/Applicati
 
 ## Why Karabiner (instead of native `hidutil`)
 `hidutil` only supports 1-key → 1-key remaps. It can't use a modifier+key combo as a trigger, or output a multi-key combo. Karabiner-Elements handles both.
+
+---
+
+### 2. native macOS remaps
+
+##### 1. To make F6 → Media Play/Pause permanent across restarts using hidutil
+
+###### 1. Create the LaunchAgent File
+
+```
+mkdir -p ~/Library/LaunchAgents && cat << 'EOF' > ~/Library/LaunchAgents/com.local.KeyRemapping.plist
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE plist PUBLIC "-//Apple//DTD PLIST 1.0//EN" "http://apple.com">
+<plist version="1.0">
+<dict>
+    <key>Label</key>
+    <string>com.local.KeyRemapping</string>
+    <key>ProgramArguments</key>
+    <array>
+        <string>/usr/bin/hidutil</string>
+        <string>property</string>
+        <string>--set</string>
+        <string>{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x70000003F,"HIDKeyboardModifierMappingDst":0xC000000CD}]}</string>
+    </array>
+    <key>RunAtLoad</key>
+    <true/>
+</dict>
+</plist>
+EOF
+```
+###### 2. Activate It Now and on Every Reboot
+```
+launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.KeyRemapping.plist
+```
+
+###### 3. Undo
+`launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.local.KeyRemapping.plist`
+
+
+##### 2. Browser Reload / Refresh (F5)
+
+Go to System Settings > Keyboard > Keyboard Shortcuts > App Shortcuts and add two separate entries:
+• Google Chrome: Menu title: `Reload This Page` → Shortcut `F5`
+• Microsoft Edge: Menu title: `Refresh this page` → Shortcut `F5`
 
 ---
 

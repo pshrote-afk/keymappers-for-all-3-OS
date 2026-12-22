@@ -1,15 +1,27 @@
 # 1. macOS 
 
-#### Left Shift Arrow Navigations
+### 1. Remaps via [Karabiner-Elements](https://karabiner-elements.pqrs.org/):
 
-Remaps via [Karabiner-Elements](https://karabiner-elements.pqrs.org/):
-
-| Keys | Action | Default shortcut
-|------|---------|-------- |
-| **LShift + Z** | Move to left desktop | Ctrl + Left arrow
-| **LShift + X** | Move to right desktop | Ctrl + Right arrow
-| **Right Alt** | Toggle Notification Centre | R Alt + ,
-
+| Keys | Action | Default shortcut |
+|------|---------|------------------|
+| **LShift + Z** | Move to left desktop | Ctrl + Left Arrow |
+| **LShift + X** | Move to right desktop | Ctrl + Right Arrow |
+| **F6** | Play / Pause Media | Media Play/Pause |
+| **LAlt + Tab** | Switch between applications | Cmd + Tab |
+| **LCtrl + `** | Switch to previous tab | Cmd + Shift + [ |
+| **Right Alt** | Toggle Notification Centre | R Alt + . |
+| **F5** | Refresh Page | Cmd + R |
+| **LCtrl + X** | Cut | Cmd + X |
+| **LCtrl + C** | Copy | Cmd + C |
+| **LCtrl + V** | Paste | Cmd + V |
+| **LCtrl + A** | Select All | Cmd + A |
+| **LCtrl + Z** | Undo | Cmd + Z |
+| **LCtrl + Shift + Z** | Redo | Cmd + Shift + Z |
+| **LCtrl + S** | Save | Cmd + S |
+| **LCtrl + T** | Open New Tab | Cmd + T |
+| **LCtrl + W** | Close Tab / Window | Cmd + W |
+| **LCtrl + F** | Search | Cmd + F |
+| **LCtrl + B** | Toggle Bold | Cmd + B |
 
 ## Setup
 1. Install [Karabiner-Elements](https://karabiner-elements.pqrs.org/).
@@ -61,6 +73,15 @@ sudo rm -rf /Applications/Karabiner-*.app ~/.config/karabiner /Library/Applicati
 
 ## Why Karabiner (instead of native `hidutil`)
 `hidutil` only supports 1-key → 1-key remaps. It can't use a modifier+key combo as a trigger, or output a multi-key combo. Karabiner-Elements handles both.
+
+---
+
+### 2. native macOS remaps
+##### 1. Browser Reload / Refresh (F5)
+
+Go to System Settings > Keyboard > Keyboard Shortcuts > App Shortcuts and add two separate entries:
+- Google Chrome: Menu title: `Reload This Page` → Shortcut `F5`
+- Microsoft Edge: Menu title: `Refresh this page` → Shortcut `F5`
 
 ---
 

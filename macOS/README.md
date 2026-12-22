@@ -124,8 +124,8 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.KeyRemapping.p
 ##### 2. Browser Reload / Refresh (F5)
 
 Go to System Settings > Keyboard > Keyboard Shortcuts > App Shortcuts and add two separate entries:
-• Google Chrome: Menu title: `Reload This Page` → Shortcut `F5`
-• Microsoft Edge: Menu title: `Refresh this page` → Shortcut `F5`
+- Google Chrome: Menu title: `Reload This Page` → Shortcut `F5`
+- Microsoft Edge: Menu title: `Refresh this page` → Shortcut `F5`
 
 ---
 

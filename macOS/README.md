@@ -95,7 +95,15 @@ mkdir -p ~/Library/LaunchAgents && cat << 'EOF' > ~/Library/LaunchAgents/com.loc
         <string>/usr/bin/hidutil</string>
         <string>property</string>
         <string>--set</string>
-        <string>{"UserKeyMapping":[{"HIDKeyboardModifierMappingSrc":0x70000003F,"HIDKeyboardModifierMappingDst":0xC000000CD}]}</string>
+        <!--
+            Mappings inside UserKeyMapping (all must stay in this single string):
+            1. F6 (0x70000003F) -> Media Play/Pause (0xC000000CD)
+            2. Right Alt/Option (0x7000000E6) -> F13 (0x700000068). Then, go to Settings > Keyboard Shortcuts > Mission Control > Show Notification Centre > Press RAlt, it will enter F13
+        -->
+        <string>{"UserKeyMapping":[
+            {"HIDKeyboardModifierMappingSrc":0x70000003F,"HIDKeyboardModifierMappingDst":0xC000000CD},
+            {"HIDKeyboardModifierMappingSrc":0x7000000E6,"HIDKeyboardModifierMappingDst":0x700000068}
+        ]}</string>
     </array>
     <key>RunAtLoad</key>
     <true/>
@@ -103,8 +111,9 @@ mkdir -p ~/Library/LaunchAgents && cat << 'EOF' > ~/Library/LaunchAgents/com.loc
 </plist>
 EOF
 ```
-###### 2. Activate It Now and on Every Reboot
+###### 2. Activate It Now and on Every Reboot (first remove current agent with `bootout`, incase of update to the mappings)
 ```
+launchctl bootout gui/$(id -u)/com.local.KeyRemapping
 launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.KeyRemapping.plist
 ```
 

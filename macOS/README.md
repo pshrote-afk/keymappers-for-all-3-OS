@@ -85,4 +85,10 @@ Go to System Settings > Keyboard > Keyboard Shortcuts > App Shortcuts and add tw
 
 ---
 
+### 3. Additional Mac Settings
+1. Keyboard Settings > Keyboard Shortcuts > \
+Set `Key repeat rate` to `Fast`, `Delay until repeat` to `Short`
+
+---
+
 Additional resources: [27 Mac Settings](https://www.youtube.com/watch?v=dxpUMcO04Bo)

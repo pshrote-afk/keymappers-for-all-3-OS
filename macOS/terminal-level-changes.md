@@ -18,10 +18,13 @@
 `defaults write -g ApplePressAndHoldEnabled -bool true` 
 ---
 
-### 3. native macOS remaps
+### 3. native macOS remaps using hidutil
 
-##### 1. To make F6 → Media Play/Pause using hidutil
-##### 2. To make RAlt → Toggle Notification Centre using hidutil
+##### 1. F6 → Media Play/Pause 
+##### 2. RAlt → Toggle Notification Centre
+<details>
+<summary>Commands</summary>
+   
 ###### 1. Create the LaunchAgent File
 
 ```
@@ -61,6 +64,7 @@ launchctl bootstrap gui/$(id -u) ~/Library/LaunchAgents/com.local.KeyRemapping.p
 
 ###### 3. Undo
 `launchctl bootout gui/$(id -u) ~/Library/LaunchAgents/com.local.KeyRemapping.plist`
+</details>
 
 ---
 
